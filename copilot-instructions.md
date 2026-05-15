@@ -1,0 +1,1 @@
+/home/emimrulkayes/Projects/Shopify/bright-shop/AGENTS.md
