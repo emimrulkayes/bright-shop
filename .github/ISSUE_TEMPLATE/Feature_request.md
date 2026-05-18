@@ -1,11 +1,14 @@
 ---
 name: Feature request
-about: Use this template for suggesting a Dawn enhancement
+about: Use this template for suggesting a Bright Shop enhancement
 labels: enhancement
 ---
 
 ## Describe the enhancement you'd like
-<!-- A clear and concise description of what you want added to Dawn. Add any considered drawbacks. -->
+<!-- A clear and concise description of the new feature or improvement you would like to see. -->
+
+
+## Describe the problem this solves or the benefit it provides
 
 
 ## Describe alternatives you've considered
@@ -13,5 +16,5 @@ labels: enhancement
 
 
 ## Additional context/screenshots
-<!-- Maybe a screenshot or design? -->
+<!-- Add any design notes, screenshots, or other supporting details. -->
 
