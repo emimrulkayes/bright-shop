@@ -105,15 +105,42 @@
                     </h2>
                   </a>
                 </div>
-              {%- when 'price' -%}
+                
+                {% comment %} Price block {% endcomment %}
+                {%- when 'price' -%}
                 <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
-                  {%- render 'price',
-                    product: product,
-                    use_variant: true,
-                    show_badges: true,
-                    price_class: 'price--large'
-                  -%}
+                  {% if customer and customer.tags contains 'wholesale' %}
+                    {% comment %} Wholesale account verified badge {% endcomment %}
+                    <div class="wholesale-badge" style="background: #e6fffa; color: #008170; padding: 10px; border-radius: 5px; margin-bottom: 15px; display: inline-block;">
+                      <strong>Wholesale Account Verified</strong>
+                    </div>
+                    
+                    <div class="product-price wholesale-price">
+                      {% comment %} Wholesale price display {% endcomment %}
+                      <span class="price-item" style="font-size: 24px; color: #d9534f; font-weight: bold;">
+                        Wholesale Price: {{ product.selected_or_first_available_variant.price | times: 0.6 | money_with_currency }} 
+                      </span>
+                      <del style="color: #777; margin-left: 10px;">Regular: {{ product.selected_or_first_available_variant.price | money_with_currency }}</del>
+                      <p style="font-size: 12px; color: #666; margin-top: 5px;">*Minimum Order Quantity: 10 units for wholesale discount.</p>
+                    </div>
+
+                  {% else %}
+                    {% comment %} Regular price using the theme's original engine to keep native styles {% endcomment %}
+                    {%- render 'price',
+                      product: product,
+                      use_variant: true,
+                      show_badges: true,
+                      price_class: 'price--large'
+                    -%}
+                    
+                    {% comment %} Banner to attract wholesale buyers {% endcomment %}
+                    <div class="wholesale-teaser" style="border: 1px dashed #ccc; padding: 12px; margin-top: 15px; font-size: 13px; background: #fffdf6;">
+                      💡 Are you a wholesale buyer? <a href="/account/login" style="color: #0066cc; font-weight: bold;">Log in here</a> to see your special bulk pricing.
+                    </div>
+                  {% endif %}
                 </div>
+                {% comment %} end price block {% endcomment %}
+                
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>

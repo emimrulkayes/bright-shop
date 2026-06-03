@@ -4,6 +4,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)
 
 [Overview](#overview) |
+[Project documentation](../bright-shop-overview.md) |
 [Features](#features) |
 [Getting started](#getting-started) |
 [Developer tools](#developer-tools) |
